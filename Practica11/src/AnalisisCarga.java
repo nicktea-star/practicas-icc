@@ -7,22 +7,62 @@
  */
 public class AnalisisCarga {
 
-    // CONSTRUCTORES Y METODOS
-    // Requerimiento 1.1: 
-    // Metodo que recibe un arreglo double[] y regresa su promedio aritmetico
-    // (0.0 si el arreglo es null o esta vacio).
+    /*
+    * Metodo que recibe un arreglo double[] y regresa su promedio aritmetico
+    * (0.0 si el arreglo es null o esta vacio).
+    */
+    public static double promedioArreglo(double[] array) {
+	double promedio = 0;
+	for(int i = 0; i < array.length; i++){
+	    promedio += array[i];
+	}
+	promedio /= array.length;
+	return promedio;
+    }
 
-    // Requerimiento 1.2: 
-    // Metodo que recibe una matriz double[][] y regresa un arreglo double[]
-    // con el promedio de cada fila (o un arreglo vacio si es null).
+    /*
+    * Metodo que recibe una matriz double[][] y regresa un arreglo double[]
+    * con el promedio de cada fila (o un arreglo vacio si es null).
+    */
+    public static double[] promedioMatriz(double[][] arrays) {
+        double[] promedios = new double[arrays.length];
+	for(int i = 0; i < arrays.length; i++){
+	    promedios[i] = promedioArreglo(arrays[i]);
+	}
+	return promedios;
+    }
 
     // Requerimiento 1.3: 
     // Metodo que recibe una matriz double[][] y un Dia, 
     // para regresar la suma de esa columna (0.0 si la matriz o
     // el dia son null, o si la columna esta fuera de rango).
+    public static double totalDia(double[][] matriz, int dia) {
+		double suma = 0.0;
+		if (dia != 0 && matriz[0][dia] != 0.0) {
+			for(int i = 0; i < matriz.length; i++){
+				suma += matriz[i][dia];
+			}
+			return suma;
+		} else {
+			return 0.0;
+		}
+    }
 
     // Requerimiento 1.4: 
     // Metodo que recibe una matriz double[][] y regresa el indice de la fila
     // con mayor carga semanal acumulada (-1 si es null o sin datos).
-    
+	public static int rutaMayor(double[][] matriz) {
+		int index = -1;
+		double max = 0;
+		if (matriz != null && matriz[0][0] != 0.0) {
+			for(int i = 0; i < matriz.length; i++){
+				if (totalDia(matriz, i) > max) {
+					index = i;
+				}
+			}
+			return index;
+		} else {
+			return index;
+		}
+	}
 }
