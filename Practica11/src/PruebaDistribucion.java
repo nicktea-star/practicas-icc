@@ -72,11 +72,6 @@ public class PruebaDistribucion {
                                  ruta0.toString().contains("Monterrey") &&
                                  ruta0.toString().contains("62.0");
         verificar("[2.3]  toString() de ruta0 contiene \"Ruta-0\", \"Monterrey\" y \"62.0\"", metodoToString,"");
-        // verificar("[2.1a] Clave y destino en ruta0",
-        //           "Ruta-0".equals(ruta0.tuGetterClave()) && "Monterrey".equals(ruta0.tuGetterDestino()), "");
-
-        // POR HACER — Crea ruta0 = new RutaReparto("Ruta-0", "Monterrey", cargas[0]) y verifica:
-        // [2.3]  toString() de ruta0 contiene "Ruta-0", "Monterrey" y "62.0".
 
         // ---------------------------------------------------------------------
         // PARTE 2.B: CENTRODISTRIBUCION (TRANSFORMANDO TABLAS A OBJETOS)
@@ -86,15 +81,17 @@ public class PruebaDistribucion {
         String[] destinos = { "Monterrey", "Guadalajara", "Oaxaca" };
 
         // Ejemplo de prueba para Parte 2.B:
-        // CentroDistribucion centro = new CentroDistribucion("Centro Sur", claves, destinos, cargas);
-        // verificar("[2.4a] Cantidad == 3 y destino[1] == Guadalajara",
-        //           centro.tuCantidad() == 3 && "Guadalajara".equals(centro.tuObtenerRuta(1).tuGetterDestino()), "");
+        CentroDistribucion centro = new CentroDistribucion("Centro Sur", claves, destinos, cargas);
+        verificar("[2.4a] Cantidad de rutas == 3 .", centro.getCantidadDeRutas() == 3,"");
+        verificar("[2.4a] Obtener la RutaReparto del indice 1 tiene destino \"Guadalajara\".", centro.getRutaRepartoIndice(1).getDestino() == "Guadalajara","");
+        verificar("[2.4b] Obtener la RutaReparto con indice fuera de rango (10) devuelve null.",centro.getRutaRepartoIndice(10) == null,"");
+        verificar("[2.4b] Obtener la RutaReparto con indice fuera de rango (-1) devuelve null.",centro.getRutaRepartoIndice(-1) == null,"");
+        verificar("[2.5]  Buscar \"Ruta-1\" devuelve indice 1.", centro.buscarRuta("Ruta-1") == 1, "");
+        verificar("[2.5]  Buscar \"Ruta-9\" devuelve -1.", centro.buscarRuta("Ruta-9") == -1, "");
+        verificar("[2.6a] Total del centro para Dia.MARTES == 39.0", centro.sumaDia(Dia.MARTES) == 39.0,"");
+        verificar("[2.6a] Total del centro para Dia.MIERCOLES == 47.5.", centro.sumaDia(Dia.MIERCOLES) == 47.5,"");
+        verificar("[2.6b] La ruta con mayor carga semanal es el objeto cuya clave es \"Ruta-1\".",centro.rutaConMayorCarga().getClave() == "Ruta-1","");
 
-        // POR HACER — Crea centro = new CentroDistribucion("Centro Sur", claves, destinos, cargas) y verifica:
-        // [2.4a] Cantidad de rutas == 3; obtener la RutaReparto del indice 1 tiene destino "Guadalajara".
-        // [2.4b] Obtener la RutaReparto con indice fuera de rango (10 o -1) devuelve null.
-        // [2.5]  Buscar "Ruta-1" devuelve indice 1; buscar "Ruta-9" devuelve -1.
-        // [2.6a] Total del centro para Dia.MARTES == 39.0 y Dia.MIERCOLES == 47.5.
         // [2.6b] La ruta con mayor carga semanal es el objeto cuya clave es "Ruta-1".
 
         // ---------------------------------------------------------------------
