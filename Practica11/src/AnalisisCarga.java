@@ -13,12 +13,17 @@ public class AnalisisCarga {
     */
     public static double promedioArreglo(double[] array) {
 	double promedio = 0;
-	for(int i = 0; i < array.length; i++){
-	    promedio += array[i];
+	if (array != null && array.length > 0) {
+		for(int i = 0; i < array.length; i++){
+			promedio += array[i];
+		}
+		promedio /= array.length;
+		return promedio;
+	} else {
+		return 0.0;
 	}
-	promedio /= array.length;
-	return promedio;
     }
+
 
     /*
     * Metodo que recibe una matriz double[][] y regresa un arreglo double[]
@@ -31,32 +36,44 @@ public class AnalisisCarga {
 	}
 	return promedios;
     }
-
+	// Método auxiliar
+    private static double totalColumna(double[][] matriz, int indice) {
+		double suma = 0.0;
+		for(int i = 0; i < matriz.length; i++){
+			suma += matriz[i][indice];
+		}
+		return suma;
+	}
     // Requerimiento 1.3: 
     // Metodo que recibe una matriz double[][] y un Dia, 
     // para regresar la suma de esa columna (0.0 si la matriz o
     // el dia son null, o si la columna esta fuera de rango).
-    public static double totalDia(double[][] matriz, int dia) {
-		double suma = 0.0;
-		if (dia != 0 && matriz[0][dia] != 0.0) {
-			for(int i = 0; i < matriz.length; i++){
-				suma += matriz[i][dia];
-			}
-			return suma;
+    public static double totalDia(double[][] matriz, Dia dia) {
+		if (dia != null && matriz != null) {
+			int diaNumero = dia.ordinal();
+			return totalColumna(matriz, diaNumero);
 		} else {
 			return 0.0;
 		}
     }
 
+	private static double totalFila(double[] array) {
+		double suma = 0;
+		for(int i = 0; i < array.length; i++){
+			suma += array[i];
+		}
+		return suma;
+	}
     // Requerimiento 1.4: 
     // Metodo que recibe una matriz double[][] y regresa el indice de la fila
     // con mayor carga semanal acumulada (-1 si es null o sin datos).
 	public static int rutaMayor(double[][] matriz) {
 		int index = -1;
 		double max = 0;
-		if (matriz != null && matriz[0][0] != 0.0) {
+		if (matriz != null && matriz.length > 0) {
 			for(int i = 0; i < matriz.length; i++){
-				if (totalDia(matriz, i) > max) {
+				if (totalFila(matriz[i]) > max) {
+					max = totalFila(matriz[i]);
 					index = i;
 				}
 			}

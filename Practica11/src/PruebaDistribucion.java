@@ -1,3 +1,4 @@
+import java.util.Arrays;
 /**
  * Pruebas para las clases: Dia, AnalisisCarga, RutaReparto y
  * CentroDistribucion. 
@@ -36,16 +37,22 @@ public class PruebaDistribucion {
         };
 
         // Ejemplo de prueba para Parte 1:
-        // double promR1 = ...; // Invoca aqui tu metodo de 1.1 con cargas[1]
-        // verificar("[1.1a] Promedio de Ruta-1 == 20.4", Math.abs(promR1 - 20.4) < 1e-9, "Obtenido: " + promR1);
-
-        // POR HACER — Implementa y verifica cada caso conforme resuelves los incisos:
-        // [1.1a] Promedio de cargas[1] (Ruta-1) == 20.4 y cargas[0] (Ruta-0) == 12.4.
-        // [1.1b] Promedio ante null o arreglo vacio == 0.0.
-        // [1.2]  Arreglo de promedios por fila == { 12.4, 20.4, 10.4 }.
-        // [1.3a] Total de Dia.MARTES == 39.0 y Dia.MIERCOLES == 47.5.
-        // [1.3b] Total del dia ante dia null o matriz null == 0.0.
-        // [1.4]  Indice de ruta con mayor carga semanal == 1 (y -1 si null).
+        double promR1 = AnalisisCarga.promedioArreglo(cargas[1]) ;
+        double promR0 = AnalisisCarga.promedioArreglo(cargas[0]) ;
+        verificar("[1.1a] Promedio de Ruta-1 == 20.4", Math.abs(promR1 - 20.4) < 1e-9, "Obtenido: " + promR1);
+        verificar("[1.1a] Promedio de Ruta-0 == 12.4", Math.abs(promR0 - 12.4) < 1e-9, "Obtenido: " + promR0);
+        verificar("[1.1b] Promedio ante null == 0.0.", AnalisisCarga.promedioArreglo(null) == 0.0, "Obtenido: " + AnalisisCarga.promedioArreglo(null));
+        double[] arregloVacio = {};
+        verificar("[1.1b] Promedio ante arreglo vacio == 0.0.", AnalisisCarga.promedioArreglo(arregloVacio) == 0.0, "Obtenido: " + AnalisisCarga.promedioArreglo(arregloVacio));
+        double[] promCargas = AnalisisCarga.promedioMatriz(cargas);
+        double[] arregloObjetivo = { 12.4, 20.4, 10.4 };
+        verificar("[1.2]  Arreglo de promedios por fila == { 12.4, 20.4, 10.4 }.", Arrays.equals(promCargas, arregloObjetivo), "Obtenido: " + promCargas);
+        verificar("[1.3a] Total de Dia.MARTES == 39.0. ", AnalisisCarga.totalDia(cargas, Dia.MARTES) == 39.0, "Obtenido: " + AnalisisCarga.totalDia(cargas, Dia.MARTES));
+        verificar("[1.3a] Total de Dia.MIERCOLES == 47.5. ", AnalisisCarga.totalDia(cargas, Dia.MIERCOLES) == 47.5, "Obtenido: " + AnalisisCarga.totalDia(cargas, Dia.MIERCOLES));
+        verificar("[1.3b] Total del dia ante dia null == 0.0.", AnalisisCarga.totalDia(cargas, null) == 0.0, "Obtenido: " + AnalisisCarga.totalDia(cargas, null));
+        verificar("[1.3b] Total del dia ante matriz null == 0.0.", AnalisisCarga.totalDia(null, Dia.LUNES) == 0.0, "Obtenido: " + AnalisisCarga.totalDia(null, Dia.LUNES));
+        verificar("[1.4]  Indice de ruta con mayor carga semanal == 1 .", AnalisisCarga.rutaMayor(cargas) == 1, "Obtenido: " + AnalisisCarga.rutaMayor(cargas));
+        verificar("[1.4]  Indice de ruta con mayor carga semanal == -1 si null.", AnalisisCarga.rutaMayor(null) == -1, "Obtenido: " + AnalisisCarga.rutaMayor(null));
 
         // ---------------------------------------------------------------------
         // PARTE 2.A: RUTAREPARTO (OBJETO PARA UNA FILA)
