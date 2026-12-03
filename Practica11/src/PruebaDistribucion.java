@@ -66,13 +66,16 @@ public class PruebaDistribucion {
         verificar("[2.1b] Peso de Dia.LUNES == 10.5", ruta0.getPesoDia(Dia.LUNES) == 10.5 ,"Obtenido: "  );
         verificar("[2.1b] Peso de Dia.MIERCOLES == 14.5", ruta0.getPesoDia(Dia.MIERCOLES) == 14.5 ,"Obtenido: "  );
         verificar("[2.1b] Peso de null == 0.0.", ruta0.getPesoDia(null) == 0.0 ,"Obtenido: "  );
+        verificar("[2.2a] Carga total semanal de ruta0 == 62.0.", ruta0.cargaTotalSemanal() == 62.0, "");
+        verificar("[2.2b] Promedio diario de ruta0 == 12.4.", ruta0.promedioDiario() == 12.4, "Obtenido: " + ruta0.promedioDiario());
+        boolean metodoToString = ruta0.toString().contains("Ruta-0") &&
+                                 ruta0.toString().contains("Monterrey") &&
+                                 ruta0.toString().contains("62.0");
+        verificar("[2.3]  toString() de ruta0 contiene \"Ruta-0\", \"Monterrey\" y \"62.0\"", metodoToString,"");
         // verificar("[2.1a] Clave y destino en ruta0",
         //           "Ruta-0".equals(ruta0.tuGetterClave()) && "Monterrey".equals(ruta0.tuGetterDestino()), "");
 
         // POR HACER — Crea ruta0 = new RutaReparto("Ruta-0", "Monterrey", cargas[0]) y verifica:
-        // [2.1b] Peso de Dia.LUNES == 10.5, Dia.MIERCOLES == 14.5 y null == 0.0.
-        // [2.2a] Carga total semanal de ruta0 == 62.0.
-        // [2.2b] Promedio diario de ruta0 == 12.4.
         // [2.3]  toString() de ruta0 contiene "Ruta-0", "Monterrey" y "62.0".
 
         // ---------------------------------------------------------------------
