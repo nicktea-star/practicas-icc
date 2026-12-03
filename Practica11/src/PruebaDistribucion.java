@@ -60,7 +60,9 @@ public class PruebaDistribucion {
         System.out.println("\n>>> 2. PROBANDO RUTAREPARTO (OBJETO PARA UNA FILA):");
 
         // Ejemplo de prueba para Parte 2.A:
-        // RutaReparto ruta0 = new RutaReparto("Ruta-0", "Monterrey", cargas[0]);
+        RutaReparto ruta0 = new RutaReparto("Ruta-0", "Monterrey", cargas[0]);
+        verificar("[2.1a] Clave == \"Ruta-0\"", ruta0.getClave() == "Ruta-0","");
+        verificar("[2.1a] Destino == \"Monterrey\"", ruta0.getDestino() == "Monterrey","Obtenido: " + ruta0.getDestino());
         // verificar("[2.1a] Clave y destino en ruta0",
         //           "Ruta-0".equals(ruta0.tuGetterClave()) && "Monterrey".equals(ruta0.tuGetterDestino()), "");
 

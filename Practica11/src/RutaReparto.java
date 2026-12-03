@@ -8,12 +8,35 @@
 public class RutaReparto {
 
     // ATRIBUTOS
-    // Declara aqui los atributos necesarios
+	private String clave;
+	private String destino;
+	private double[] cargasDiarias;
+
 
     // CONSTRUCTORES Y METODOS
     // Requerimiento 2.1: 
     // Constructor que recibe clave, destino y arreglo double[] de cargas,
     // Agrega los metodos de consulta para los atributos 
+	RutaReparto (String clave, String destino, double[] cargasDiarias) {
+		this.clave = (clave.length() > 0) ? clave : "Ruta-0A" ;
+		this.destino = (destino.length() > 0) ? destino : "Centro de Carga" ;
+		this.cargasDiarias = (cargasDiarias != null && cargasDiarias.length > 0) ? cargasDiarias : new double[5] ;
+	}
+
+	public String getClave() {
+		return clave;
+	}
+
+	public String getDestino() {
+		return destino;
+	}
+
+	public double getPesoDia(Dia dia) {
+		if (dia != null && dia.ordinal() <= cargasDiarias.length) {
+			return cargasDiarias[dia.ordinal()];
+		}
+		return 0.0;
+	}
 
     // Requerimiento 2.2: 
     // Metodo que regresa la carga total semanal de la ruta y metodo que
