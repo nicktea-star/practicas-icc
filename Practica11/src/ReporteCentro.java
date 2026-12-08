@@ -12,14 +12,16 @@ public class ReporteCentro {
      * @param args Argumentos esperados: {@code <nombreCentro> <peso1> [peso2 ...]}.
      */
     public static void main(String[] args) {
-        // Requerimiento 3.1: 
-        // Validar que args tenga al menos 2 elementos; si no, imprimir un
-        // mensaje claro de uso.
-
-        // Requerimiento 3.2: 
-        // Tomar args[0] como nombre del centro, convertir los parametros 
-        // restantes (desde args[1]) a un double[], reutilizar el
-        // metodo de promedio de AnalisisCarga e imprimir centro, dias, carga
-        // total y promedio diario.
+        if (args.length >= 2) {
+            String nombreCentro = args[0];
+            double[] cargasCentro = new double[args.length - 1];
+            for (int i = 0; i < cargasCentro.length; i++) {
+                cargasCentro[i] = Double.parseDouble(args[i + 1]);
+            }
+            double promedioCentro = AnalisisCarga.promedioArreglo(cargasCentro);
+            System.out.printf("Nombre del centro: %s %nDias recibidos: %d %nCarga total: %.2f %nPromedio diario: %.2f %n", nombreCentro, cargasCentro.length, AnalisisCarga.totalFila(cargasCentro), promedioCentro);
+        } else {
+            System.out.println("Este programa requiere dos o más argumentos para usarse.");
+        }
     }
 }
