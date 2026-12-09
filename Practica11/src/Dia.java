@@ -1,8 +1,8 @@
 /**
  * Dias habiles de operacion semanal para las cargas diarias.
  *
- * @author [Tu Nombre]
- * @version 1.0
+ * @author Hugo Tonatiuh Carrillo Bonilla
+ * @version 2.0
  */
 public enum Dia {
     LUNES,

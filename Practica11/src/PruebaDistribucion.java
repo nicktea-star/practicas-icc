@@ -110,10 +110,6 @@ public class PruebaDistribucion {
 
         verificar("[4.1a] El arreglo devuelto queda ordenado: Ruta-1, Ruta-0, Ruta-2.", pruebaOrdenamiento,"");
         verificar("[4.1b] El arreglo interno del centro conserva su orden original: Ruta-0, Ruta-1, Ruta-2.", pruebaOrdenamientoOriginal,"");
-        // POR HACER:
-        // [4.1b] El arreglo interno del centro conserva su orden original: Ruta-0, Ruta-1, Ruta-2.
-        // Nota:  Aunque aqui se prueba con 3 rutas, tu metodo debe funcionar para cualquier
-        //        cantidad de elementos (evita casos fijos con if/else); prueba otros tamanos.
 
         System.out.println("\n================================================================================");
         System.out.println("  RESUMEN FINAL: " + pruebasExitosas + " de " + totalPruebas + " pruebas exitosas.");
@@ -124,6 +120,19 @@ public class PruebaDistribucion {
         // Crea un CentroDistribucion con tu primer apellido y al menos 2 rutas propias,
         // imprime su resumen, el total de un dia y las rutas ordenadas por carga.
         // ---------------------------------------------------------------------
+        double[][] misCargas = {
+            {4.0, 8.9, 10.1},
+            {7.4, 3.5, 2.6},
+        };
+        String[] misClaves = {"Ruta-00","Ruta-01"};
+        String[] misDestinos = {"Tlalpan","Coyoacan"};
+        CentroDistribucion miCentro = new CentroDistribucion("Carrillo", misClaves, misDestinos, misCargas);
+        System.out.println(AnalisisCarga.totalDia(misCargas,Dia.LUNES));
+        System.out.println("Rutas ordenadas por ruta semanal: ");
+        for (int i = 0; i < miCentro.rankingRutas().length; i++) {
+            System.out.println(miCentro.rankingRutas()[i].getClave());
+        }
+        System.out.println();
     }
 
     /**

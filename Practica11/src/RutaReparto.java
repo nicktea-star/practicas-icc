@@ -2,8 +2,8 @@
  * Modela una ruta de reparto encapsulando su clave, ciudad destino y un arreglo
  * con las cargas diarias registradas en kilogramos.
  *
- * @author [Tu Nombre]
- * @version 1.0
+ * @author Hugo Tonatiuh Carrillo Bonilla
+ * @version 2.0
  */
 public class RutaReparto {
 
@@ -13,7 +13,9 @@ public class RutaReparto {
 	private double[] cargasDiarias;
 
 
-    // CONSTRUCTORES Y METODOS
+	/**
+	 * Constructor general de una ruta de reparto
+	 */
 	RutaReparto (String clave, String destino, double[] cargasDiarias) {
 		this.clave = (clave.length() > 0) ? clave : "Ruta-0A" ;
 		this.destino = (destino.length() > 0) ? destino : "Centro de Carga" ;
@@ -32,8 +34,7 @@ public class RutaReparto {
 		if (dia != null && dia.ordinal() <= cargasDiarias.length) {
 			return cargasDiarias[dia.ordinal()];
 		}
-		return 0.0;
-	}
+		return 0.0; }
 
 	public double cargaTotalSemanal() {
 		return AnalisisCarga.totalFila(cargasDiarias);
