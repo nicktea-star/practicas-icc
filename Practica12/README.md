@@ -51,9 +51,9 @@ Pega aquí la salida completa de `PruebaMensajeria` en terminal mostrando todas 
 
 ### Parte 1.2 (`Envio` --- `probarEnvio`)
 - **a)** ¿En qué línea(s) de `probarEnvio()` se invoca por segunda vez `marcarEntregado()` sobre un mismo envío?
-  > [Escribe aquí tu respuesta]
+  > En la linea 67
 - **b)** ¿Por qué debe verificarse que esa segunda llamada devuelva `false`?
-  > [Escribe aquí tu respuesta]
+  > Porque de lo contrario el mismo paquete podría entregarse muchas veces.
 
 ### Parte 1.3 (`EnvioOrdinario` --- `probarEnvioOrdinario`)
 Un compañero propone evitar la llamada a `super` escribiendo `return getTarifaBase() * 0.85;` cuando se entregue en sucursal:

@@ -27,7 +27,7 @@ public class PruebaMensajeria {
         System.out.println("================================================================================\n");
 
         // Descomenta cada llamada (junto con su metodo abajo) conforme avances:
-        // probarEnvio();
+         probarEnvio();
         // probarEnvioOrdinario();
         // probarEnvioExpress();
         // probarCentroMensajeria();
@@ -44,7 +44,7 @@ public class PruebaMensajeria {
     // -------------------------------------------------------------------------
     // DESCOMENTA probarEnvio() AL COMPLETAR LA PARTE 1.1 Y 1.2
     // -------------------------------------------------------------------------
-    /*
+    
     private static void probarEnvio() {
         System.out.println(">>> 1.A PROBANDO CLASE BASE ENVIO:");
         Envio env0 = new Envio("ENV-00", -3.0, -10.0);
@@ -75,7 +75,7 @@ public class PruebaMensajeria {
                 env1.toString() != null && env1.toString().contains("ENV-01"),
                 "Obtenido: " + env1.toString());
     }
-    */
+    
 
     // -------------------------------------------------------------------------
     // DESCOMENTA probarEnvioOrdinario() AL COMPLETAR LA PARTE 1.3
