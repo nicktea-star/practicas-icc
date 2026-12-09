@@ -58,11 +58,11 @@ Pega aquí la salida completa de `PruebaMensajeria` en terminal mostrando todas 
 ### Parte 1.3 (`EnvioOrdinario` --- `probarEnvioOrdinario`)
 Un compañero propone evitar la llamada a `super` escribiendo `return getTarifaBase() * 0.85;` cuando se entregue en sucursal:
 - **a)** ¿Qué valor exacto devolvería esa propuesta para `e1` en lugar de `85.0`?
-  > [Escribe aquí tu respuesta]
+  > Regresaría 34, porque multiplica la tarifa base (40) por .85 sin tener en cuenta el peso del Envío.
 - **b)** ¿En qué línea(s) de `probarEnvioOrdinario()` se detectaría el fallo?
-  > [Escribe aquí tu respuesta]
+  > En la línea 88.
 - **c)** Considerando las validaciones de `Envio`, ¿podría existir algún envío válido donde esa fórmula errónea coincida con el costo real? Justifica brevemente.
-  > [Escribe aquí tu respuesta]
+  > No, ya que el peso en kilogramos tendría que ser cero. Esto lo sabemos porque buscamos $x$ (tarifa base) y $y$ (peso en kilogramos) que satisfagan la ecuación $(x + (y \cdot 12)) \times 0.85 = x \times 0.85$. Resolviendo para $y$, tenemos que esta es igual a 0.
 
 ### Parte 1.4 (`EnvioExpress` --- `probarEnvioExpress`)
 - **a)** ¿En qué línea(s) de `probarEnvioExpress()` se intenta asegurar el paquete que rebasa los `25.0 kg`?

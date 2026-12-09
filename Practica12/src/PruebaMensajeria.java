@@ -28,7 +28,7 @@ public class PruebaMensajeria {
 
         // Descomenta cada llamada (junto con su metodo abajo) conforme avances:
          probarEnvio();
-        // probarEnvioOrdinario();
+         probarEnvioOrdinario();
         // probarEnvioExpress();
         // probarCentroMensajeria();
         // probarFlotaReparto();
@@ -80,7 +80,7 @@ public class PruebaMensajeria {
     // -------------------------------------------------------------------------
     // DESCOMENTA probarEnvioOrdinario() AL COMPLETAR LA PARTE 1.3
     // -------------------------------------------------------------------------
-    /*
+    
     private static void probarEnvioOrdinario() {
         System.out.println("\n>>> 1.B PROBANDO SUBCLASE ENVIOORDINARIO:");
         EnvioOrdinario e1 = new EnvioOrdinario("ORD-01", 5.0, 40.0, 4, true);
@@ -99,7 +99,7 @@ public class PruebaMensajeria {
                 e1.toString() != null && e1.toString().startsWith("[Ordinario]"),
                 "Obtenido: " + e1.toString());
     }
-    */
+    
 
     // -------------------------------------------------------------------------
     // DESCOMENTA probarEnvioExpress() AL COMPLETAR LA PARTE 1.4
