@@ -84,8 +84,19 @@ public class CentroDistribucion {
 		return rutaMayorCarga;
 	}
 
-    // Requerimiento 4.1: 
-    // (Reto) Metodo sin parametros que regresa un nuevo arreglo RutaReparto[]
-    // ordenado de mayor a menor carga semanal 
+	public RutaReparto[] rankingRutas () {
+		RutaReparto[] clonRutas = rutas.clone();
+		int len = clonRutas.length - 1;
+		for (int i = 0; i < len; i++) {
+			for (int j = 0; j < len; j++) {
+				if (clonRutas[j].cargaTotalSemanal() < clonRutas[j + 1].cargaTotalSemanal()) {
+					RutaReparto temp = clonRutas[j];
+					clonRutas[j] = clonRutas[j+1];
+					clonRutas[j+1] = temp;
+				}
+			}
+		}
+		return clonRutas;
+	}
     
 }

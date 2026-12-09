@@ -99,8 +99,18 @@ public class PruebaDistribucion {
         // ---------------------------------------------------------------------
         System.out.println("\n>>> 4. PROBANDO RETO (COPIA Y ORDENAMIENTO POR CARGA SEMANAL):");
 
+        verificar("[4.1a] El arreglo devuelto tiene tamano 3.", centro.rankingRutas().length == 3,"");
+        boolean pruebaOrdenamiento = centro.rankingRutas()[0].getClave() == "Ruta-1" &&
+                                     centro.rankingRutas()[1].getClave() == "Ruta-0" &&
+                                     centro.rankingRutas()[2].getClave() == "Ruta-2";
+
+        boolean pruebaOrdenamientoOriginal = centro.getRutaRepartoIndice(0).getClave() == "Ruta-0" &&
+                                             centro.getRutaRepartoIndice(1).getClave() == "Ruta-1" &&
+                                             centro.getRutaRepartoIndice(2).getClave() == "Ruta-2";
+
+        verificar("[4.1a] El arreglo devuelto queda ordenado: Ruta-1, Ruta-0, Ruta-2.", pruebaOrdenamiento,"");
+        verificar("[4.1b] El arreglo interno del centro conserva su orden original: Ruta-0, Ruta-1, Ruta-2.", pruebaOrdenamientoOriginal,"");
         // POR HACER:
-        // [4.1a] El arreglo devuelto tiene tamano 3 y queda ordenado: Ruta-1, Ruta-0, Ruta-2.
         // [4.1b] El arreglo interno del centro conserva su orden original: Ruta-0, Ruta-1, Ruta-2.
         // Nota:  Aunque aqui se prueba con 3 rutas, tu metodo debe funcionar para cualquier
         //        cantidad de elementos (evita casos fijos con if/else); prueba otros tamanos.
