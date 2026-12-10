@@ -179,6 +179,7 @@ public class PruebaMensajeria {
         // Experimento 3.3b: escribe abajo la instruccion de prueba con new UnidadReparto(...),
         // compila para observar el error reportado en README.md y dejala comentada:
         //
+        // UnidadReparto unidadExperimento = new UnidadReparto("clave", "conductor");
 
         verificar("[3.1a] CamionetaReparto 20.0 km == 200.0 y km <= 0 == 0.0",
                 Math.abs(cam.calcularCostoRuta(20.0) - 200.0) < 1e-9

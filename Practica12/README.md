@@ -85,16 +85,19 @@ Supón que en `asegurarExpressPendientes()` alguien convierte directamente cada 
 
 ### Parte 3.3 (`UnidadReparto` --- Experimento de error con clase abstracta)
 - **a)** ¿Por qué conviene declarar `UnidadReparto` como `abstract` y qué implicaría en el dominio si se dejara como una clase concreta?
-  > [Escribe aquí tu respuesta]
+  > Si fuera una clase concreta, tendríamos que crear un nuevo ejemplar siempre, haciendo cosas como `UnidadReparto unidad = new MotoReparto("clave", "conductor", 8);` y hacer esto, a su vez, nos forzaría a realizar casting entre clases para poder acceder a los métodos de nuestra clase. Eso es demasiado problemático y se presta a los tipos de errores típicos que ocurren entre la silla y la máquina.
 - **b)** Reporte del experimento intentando crear directamente `new UnidadReparto(...)` en `PruebaMensajeria.java` *(recuerda dejar comentada la instrucción en el código antes de entregar)*:
   - **Tipo de error:** [Compilación / Ejecución]
   - **Código propuesto:**
     ```java
-    // [Pega aquí la instrucción que probaste]
+    // UnidadReparto unidadExperimento = new UnidadReparto("clave", "conductor");
     ```
   - **Mensaje mostrado en consola:**
     ```text
-    [Pega aquí el mensaje de error completo]
+    src/PruebaMensajeria.java:182: error: UnidadReparto is abstract; cannot be instantiated
+            UnidadReparto unidadExperimento = new UnidadReparto("clave", "conductor");
+                                              ^
+    1 error
     ```
 
 ### Parte 4.1 (`Imprimible` --- `probarImprimibles`)
