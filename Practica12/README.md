@@ -77,11 +77,11 @@ Explica tus decisiones para modelar los paquetes internacionales: ¿utilizaste h
 ### Parte 2.2 (`CentroMensajeria` --- `probarCentroMensajeria`)
 Supón que en `asegurarExpressPendientes()` alguien convierte directamente cada elemento no nulo con `(EnvioExpress) envios[i]` sin verificar antes su tipo:
 - **a)** ¿Ese cambio provocaría un error de compilación o de ejecución al correr `probarCentroMensajeria()`?
-  > [Escribe aquí tu respuesta]
+  > De ejecución, en concreto, da un error del tipo ClassCastException.
 - **b)** ¿En qué elemento del arreglo de prueba fallaría?
-  > [Escribe aquí tu respuesta]
+  > Con lote[0], ya que e1 es Envio pero no es EnvioExpress
 - **c)** ¿Por qué en `calcularTotalEnvios()` no se necesita usar `instanceof` ni hacer una conversión (*cast*)?
-  > [Escribe aquí tu respuesta]
+  > Porque, por diseño, cada elemento del arreglo es un Envio, y durante la implementación de las diferentes subclases de Envio nos aseguramos de que cada una tuviera su forma de calcular su costo. Desde el punto de vista de la clase CentroMensajeria, confiamos cómo es que cada Envio calcula su costo, y le exigimos que lo haga conforme lo necesitamos, además, el método se llama igual para todas las subclases.
 
 ### Parte 3.3 (`UnidadReparto` --- Experimento de error con clase abstracta)
 - **a)** ¿Por qué conviene declarar `UnidadReparto` como `abstract` y qué implicaría en el dominio si se dejara como una clase concreta?

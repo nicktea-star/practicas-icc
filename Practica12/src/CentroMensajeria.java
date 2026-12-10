@@ -10,15 +10,20 @@ public class CentroMensajeria {
     private String nombreSucursal;
     private Envio[] envios;
 
-    // CONSTRUCTORES Y METODOS
-    // Requerimiento 2.1:
-    // - Constructor CentroMensajeria(String nombreSucursal, Envio[] envios).
-    // - calcularTotalEnvios() sumando el costo de todos los envios no nulos.
+	/**
+	 * Constructor de la clase con:
+	 * @param nombreSucursal un nombre
+	 * @param envios una lista de objetos tipo Envio
+	 */
 	public CentroMensajeria (String nombreSucursal, Envio[] envios) {
 		this.nombreSucursal = nombreSucursal;
 		this.envios = envios;
 	}
 	
+	/**
+	 * Un metodo que regresa los costos de todos los envios
+	 * @return un double con la suma de los costos de todos los envios del centro de mensajeria
+	 */
 	public double calcularTotalEnvios() {
 		double suma = 0;
 		for (int i = 0; i < envios.length; i++) {
@@ -26,10 +31,13 @@ public class CentroMensajeria {
 		}
 		return suma;
 	}
-    // Requerimiento 2.2:
-    // - asegurarExpressPendientes() activando el seguro fragil en los envios
-    //   urgentes pendientes que cumplan la politica de peso y devolviendo el total
-    //   asegurado.
+
+	/**
+	 * Un metodo que itera sobre los envios en el centro de mensajeria
+	 * si son express y no han sido entregados, les activa automaticamente
+	 * el seguro por fragilidad si es posible
+	 * @returns el numero de envios a los que fue necesario (y posible) activar el seguro
+	 */
 	public int asegurarExpressPendientes() {
 		int activados = 0;
 		for (int i = 0; i < envios.length; i++) {
