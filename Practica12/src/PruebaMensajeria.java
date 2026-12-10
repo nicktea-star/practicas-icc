@@ -30,7 +30,7 @@ public class PruebaMensajeria {
          probarEnvio();
          probarEnvioOrdinario();
          probarEnvioExpress();
-        // probarCentroMensajeria();
+         probarCentroMensajeria();
         // probarFlotaReparto();
         // probarImprimibles();
 
@@ -136,7 +136,7 @@ public class PruebaMensajeria {
     // -------------------------------------------------------------------------
     // DESCOMENTA probarCentroMensajeria() AL COMPLETAR LA PARTE 2
     // -------------------------------------------------------------------------
-    /*
+    
     private static void probarCentroMensajeria() {
         System.out.println("\n>>> 2. PROBANDO CENTROMENSAJERIA (POLIMORFISMO POR HERENCIA):");
         EnvioOrdinario e1 = new EnvioOrdinario("ORD-01", 5.0, 40.0, 4, true); // 85.0
@@ -164,7 +164,7 @@ public class PruebaMensajeria {
                 otroCorte.asegurarExpressPendientes() == 0,
                 "No debe asegurar envios ya entregados");
     }
-    */
+    
 
     // -------------------------------------------------------------------------
     // DESCOMENTA probarFlotaReparto() AL COMPLETAR LA PARTE 3.1 Y 3.2
