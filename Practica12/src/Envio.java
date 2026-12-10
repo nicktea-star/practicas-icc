@@ -4,7 +4,7 @@
  * @author Hugo Tonatiuh Carrillo Bonilla
  * @version 2.0
  */
-public class Envio {
+public class Envio implements Imprimible {
 
 	/**
 	 * Codigo alfanumérico del envío
@@ -85,6 +85,14 @@ public class Envio {
 		return tarifaBase + (pesoKg * 12.0);
 	}
 
-    // Requerimiento 4.1:
-    // - Integrar el contrato Imprimible e implementar generarFicha().
+	/**
+	 * Metodo para mostrar los datos del paquete
+	*/
+	@Override
+	public String generarFicha() {
+	return "[FICHA UNIDAD] Envio " + this.getCodigo()
+		+ " | Peso en Kg: " + this.getPesoKg()
+		+ " | Tarifa base: " + this.getTarifaBase()
+		+ " | Entregado : " + this.isEntregado();
+	}
 }

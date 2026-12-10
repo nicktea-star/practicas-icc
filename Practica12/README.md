@@ -102,11 +102,12 @@ Supón que en `asegurarExpressPendientes()` alguien convierte directamente cada 
 
 ### Parte 4.1 (`Imprimible` --- `probarImprimibles`)
 - **a)** ¿Qué tipos de objetos del sistema se pueden agregar en un arreglo de tipo `Imprimible[]`?
-  > [Escribe aquí tu respuesta]
+  > Todos los que tengan `implements Imprimible` en su firma de clase. De hecho, ¡fue por fin que entendí cómo funciona Java con esta práctica y esta pregunta! No sé si alguien que califique esta práctica va a leer esto, pero me emociona tanto que lo pongo aquí de todos modos. Mi vagaje de cómo hacer programas que abstraen y generan nuevos procesos venía informada de dos fuentes: Python y Scheme. Scheme, al ser extremadamente permisivo en lo que se puede hacer, me dejó la impresión de que las funciones, estados, y abstracciones metalingüísticas podían ser todas ciudadadanas de primera clase en todos los lenguajes. Pero esto no es así:
+  > En Java, los únicos datos que son de primera clase son los datos primitivos y los **objetos**, ni siquiera las **clases** disfrutan ese privilegio. Por eso es que un arreglo puede contener arreglos pero no métodos, que era algo que me conflictuaba mucho, y por eso un arreglo puede contener muchos objetos de diferentes tipos --mientras estos objetos implementen una interfaz-- porque lo que une al objeto arreglo es un tipo de dato de primera clase.
 - **b)** ¿En qué método y línea(s) de `PruebaMensajeria.java` se prueba esto?
-  > [Escribe aquí tu respuesta]
+  > En la linea 215, cuando se crea un arreglo con objetos de clases diferentes.
 - **c)** Si dentro de `imprimirFichas(Imprimible[] elementos)` alguien escribiera `elementos[i].calcularCosto()` argumentando que en el arreglo hay envíos, ¿qué ocurriría al compilar y por qué?
-  > [Escribe aquí tu respuesta]
+  > Da un error de compilación, en concreto el error `cannot find symbol calcularCosto()` en la ubicación `Imprimible` esto es porque lo único que une a todo nuestro arreglo es que implementa una interfaz, que contiene un método. Sin embargo, esta interfaz no contiene en ninguna parte algún método llamado `calcularCosto()`
 
 ---
 

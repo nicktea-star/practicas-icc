@@ -2,8 +2,8 @@
  * Programa de verificacion para la Practica 12: Herencia, Polimorfismo,
  * Clases Abstractas e Interfaces.
  *
- * @author [Tu Nombre]
- * @version 1.0
+ * @author Hugo Tonatiuh Carrillo Bonilla
+ * @version 2.0
  */
 public class PruebaMensajeria {
 
@@ -32,7 +32,7 @@ public class PruebaMensajeria {
          probarEnvioExpress();
          probarCentroMensajeria();
          probarFlotaReparto();
-        // probarImprimibles();
+         probarImprimibles();
 
         probarExtensionesPropias();
 
@@ -204,7 +204,7 @@ public class PruebaMensajeria {
     // -------------------------------------------------------------------------
     // DESCOMENTA probarImprimibles() AL COMPLETAR LA PARTE 4.1
     // -------------------------------------------------------------------------
-    /*
+    
     private static void probarImprimibles() {
         System.out.println("\n>>> 4.1 PROBANDO INTERFAZ IMPRIMIBLE EN CENTROMENSAJERIA:");
         EnvioOrdinario e1 = new EnvioOrdinario("ORD-01", 5.0, 40.0, 4, true);
@@ -225,7 +225,7 @@ public class PruebaMensajeria {
                         && moto.generarFicha() != null && !moto.generarFicha().trim().isEmpty(),
                 "Revisa implementar generarFicha() devolviendo texto no vacio");
     }
-    */
+    
 
     /**
      * Seccion reservada para tus propias pruebas (Partes 1.5, 2.2 y 4.2).

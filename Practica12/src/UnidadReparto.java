@@ -4,7 +4,7 @@
  * @author Hugo Tonatiuh Carrillo Bonilla
  * @version 2.0
  */
-public abstract class UnidadReparto {
+public abstract class UnidadReparto implements Imprimible {
 
 	private String claveUnidad;
 	private String conductor;

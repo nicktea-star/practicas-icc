@@ -29,6 +29,12 @@ public class MotoReparto extends UnidadReparto {
 
 
 
-    // Requerimiento 4.1:
-    // - Implementacion de generarFicha() siguiendo el formato de CamionetaReparto.
+	/**
+	 * Metodo para mostrar los datos de la unidad
+	*/
+	@Override
+	public String generarFicha() {
+	return "[FICHA UNIDAD] Moto " + this.getClaveUnidad()
+		+ " | Conductor: " + this.getConductor();
+	}
 }

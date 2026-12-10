@@ -52,4 +52,15 @@ public class CentroMensajeria {
     // Requerimiento 4.1:
     // - imprimirFichas(Imprimible[] elementos) mostrando la sucursal, imprimiendo
     //   la ficha de cada elemento no nulo y devolviendo cuantas fichas se imprimieron.
+	public int imprimirFichas (Imprimible[] elementos) {
+		System.out.println("Nombre de la sucursal: " + nombreSucursal + "\n");
+		int fichas = 0;
+		for (int i = 0; i < elementos.length; i++) {
+			if (elementos[i] != null) {
+				System.out.println(elementos[i].generarFicha());
+				fichas++;
+			}
+		}
+		return fichas;
+	}
 }
