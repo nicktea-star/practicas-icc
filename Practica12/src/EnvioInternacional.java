@@ -23,14 +23,14 @@ public class EnvioInternacional extends Envio implements Asegurable {
 	
 	/**
 	 * Getter de tu destino
-	 * @returns destino
+	 * @return destino
 	 */
 	public String getDestino () {
 		return destino;
 	}
 	/**
 	 * Getter nafta
-	 * @returns valor booleano que indica si el pais esta en el tlcan
+	 * @return valor booleano que indica si el pais esta en el tlcan
 	 */
 	public boolean isNafta () {
 		return nafta;
@@ -38,7 +38,7 @@ public class EnvioInternacional extends Envio implements Asegurable {
 
 	/**
 	 * Metodo para calcular costo
-	 * @returns un incremento del 5% si esta en el tlcan, 30% si no.
+	 * @return un incremento del 5% si esta en el tlcan, 30% si no.
 	 */
 	@Override
 	public double calcularCosto () {
@@ -51,7 +51,7 @@ public class EnvioInternacional extends Envio implements Asegurable {
 
 	/**
 	 * Metodo para visualizar los detalles en una string
-	 * @returns lo mismo que el metodo de la superclase
+	 * @return lo mismo que el metodo de la superclase
 	 */
 	@Override
 	public String toString () {

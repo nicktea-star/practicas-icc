@@ -36,7 +36,7 @@ public class CentroMensajeria {
 	 * Un metodo que itera sobre los envios en el centro de mensajeria
 	 * si son express y no han sido entregados, les activa automaticamente
 	 * el seguro por fragilidad si es posible
-	 * @returns el numero de envios a los que fue necesario (y posible) activar el seguro
+	 * @return el numero de envios a los que fue necesario (y posible) activar el seguro
 	 */
 	public int asegurarExpressPendientes() {
 		int activados = 0;
