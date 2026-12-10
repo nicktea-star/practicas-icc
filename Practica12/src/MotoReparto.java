@@ -23,7 +23,7 @@ public class MotoReparto extends UnidadReparto {
 		} else if (km <= 15) {
 			return km * 3.5;
 		} else {
-			return 25.0 + (km * 6.0);
+			return 25.0 + (km * 3.5);
 		}
 	}
 
