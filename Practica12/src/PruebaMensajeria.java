@@ -29,7 +29,7 @@ public class PruebaMensajeria {
         // Descomenta cada llamada (junto con su metodo abajo) conforme avances:
          probarEnvio();
          probarEnvioOrdinario();
-        // probarEnvioExpress();
+         probarEnvioExpress();
         // probarCentroMensajeria();
         // probarFlotaReparto();
         // probarImprimibles();
@@ -104,7 +104,7 @@ public class PruebaMensajeria {
     // -------------------------------------------------------------------------
     // DESCOMENTA probarEnvioExpress() AL COMPLETAR LA PARTE 1.4
     // -------------------------------------------------------------------------
-    /*
+    
     private static void probarEnvioExpress() {
         System.out.println("\n>>> 1.C PROBANDO SUBCLASE ENVIOEXPRESS:");
         EnvioExpress x1 = new EnvioExpress("EXP-01", 5.0, 40.0);
@@ -131,7 +131,7 @@ public class PruebaMensajeria {
                 x1.toString() != null && x1.toString().startsWith("[Express]"),
                 "Obtenido: " + x1.toString());
     }
-    */
+    
 
     // -------------------------------------------------------------------------
     // DESCOMENTA probarCentroMensajeria() AL COMPLETAR LA PARTE 2

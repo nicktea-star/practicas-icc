@@ -66,9 +66,9 @@ Un compañero propone evitar la llamada a `super` escribiendo `return getTarifaB
 
 ### Parte 1.4 (`EnvioExpress` --- `probarEnvioExpress`)
 - **a)** ¿En qué línea(s) de `probarEnvioExpress()` se intenta asegurar el paquete que rebasa los `25.0 kg`?
-  > [Escribe aquí tu respuesta]
+  > En la 126
 - **b)** ¿Por qué conviene verificar tanto el retorno booleano de `activarSeguroFragil(true)` como que `calcularCosto()` permanezca sin cargo extra?
-  > [Escribe aquí tu respuesta]
+  > Porque puede ser que nuestro método para después desactivar el seguro de fragilidad no funcione, y se quede el precio incrementado.
 
 ### Parte 1.5 (`EnvioInternacional` --- Consideraciones de diseño)
 Explica tus decisiones para modelar los paquetes internacionales: ¿utilizaste herencia (y respecto a qué clase) o no, y por qué?, ¿qué datos adicionales incluiste y qué reglas particulares definiste para considerar válido el estado de un objeto?
