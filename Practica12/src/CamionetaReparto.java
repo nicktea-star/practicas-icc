@@ -3,18 +3,15 @@
  * de la empresa.
  *
  * @author ICC 2027-1 - Facultad de Ciencias, UNAM
- * @version 1.0
+ * @version 2.0
  */
-public class CamionetaReparto implements Imprimible {
+public class CamionetaReparto extends UnidadReparto implements Imprimible {
 
     /*
      *Esta clase sirve como referencia para la implementacion de Imprimible
      * (deberas eliminar aqui los atributos y metodos duplicados una vez que
      * herede de UnidadReparto, asi como agregar Asegurable)
      */
-
-    private String claveUnidad;
-    private String conductor;
 
     /**
      * Construye una camioneta de reparto validando sus datos basicos.
@@ -23,10 +20,7 @@ public class CamionetaReparto implements Imprimible {
      * @param conductor Nombre del conductor asignado.
      */
     public CamionetaReparto(String claveUnidad, String conductor) {
-        this.claveUnidad = (claveUnidad != null && !claveUnidad.trim().isEmpty())
-                ? claveUnidad : "SIN-CLAVE";
-        this.conductor = (conductor != null && !conductor.trim().isEmpty())
-                ? conductor : "Sin asignar";
+        super(claveUnidad, conductor);
     }
 
     /**
@@ -35,7 +29,7 @@ public class CamionetaReparto implements Imprimible {
      * @return Clave de unidad.
      */
     public String getClaveUnidad() {
-        return this.claveUnidad;
+        return super.getClaveUnidad();
     }
 
     /**
@@ -44,7 +38,7 @@ public class CamionetaReparto implements Imprimible {
      * @return Nombre del conductor.
      */
     public String getConductor() {
-        return this.conductor;
+        return super.getConductor();
     }
 
     /**
@@ -68,8 +62,8 @@ public class CamionetaReparto implements Imprimible {
      */
     @Override
     public String generarFicha() {
-        return "[FICHA UNIDAD] Camioneta " + this.claveUnidad
-                + " | Conductor: " + this.conductor;
+        return "[FICHA UNIDAD] Camioneta " + this.getClaveUnidad()
+                + " | Conductor: " + this.getConductor();
     }
 
     /**
@@ -79,7 +73,7 @@ public class CamionetaReparto implements Imprimible {
      */
     @Override
     public String toString() {
-        return "CamionetaReparto{clave=" + this.claveUnidad
-                + ", conductor=" + this.conductor + "}";
+        return "CamionetaReparto{clave=" + this.getClaveUnidad()
+                + ", conductor=" + this.getConductor() + "}";
     }
 }

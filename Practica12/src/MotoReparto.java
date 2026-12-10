@@ -1,21 +1,33 @@
 /**
  * Modela una motocicleta de reparto perteneciente a la flota ligera de la empresa.
  *
- * @author [Tu Nombre]
- * @version 1.0
+ * @author Hugo Tonatiuh Carrillo Bonilla
+ * @version 2.0
  */
-public class MotoReparto {
+public class MotoReparto extends UnidadReparto {
 
-    // ATRIBUTOS
-    // Declara aqui el atributo especifico indicado en el diagrama de la Parte 3.
+	private int cilindradaCc;
 
-    // CONSTRUCTORES Y METODOS
-    // Requerimiento 3.1:
-    // - Constructor MotoReparto(String claveUnidad, String conductor, int cilindradaCc)
-    //   reutilizando la superclase y validando cilindradaCc >= 50 (125 en caso contrario).
-    // - Metodo de consulta (getter) para cilindradaCc.
-    // - Implementacion de calcularCostoRuta(double km): $3.5/km mas bono de $25.0
-    //   si km > 15.0 (0.0 si km <= 0).
+	public MotoReparto (String claveUnidad, String conductor, int cilindradaCc) {
+		super(claveUnidad, conductor);
+		this.cilindradaCc = (cilindradaCc >= 50.0) ? cilindradaCc : 125;
+	}
+	
+	public int getCilindradaCc () {
+		return this.cilindradaCc;
+	}
+
+	public double calcularCostoRuta(double km) {
+		if (km <= 0) {
+		    return 0.0;
+		} else if (km <= 15) {
+			return km * 3.5;
+		} else {
+			return 25.0 + (km * 6.0);
+		}
+	}
+
+
 
     // Requerimiento 4.1:
     // - Implementacion de generarFicha() siguiendo el formato de CamionetaReparto.

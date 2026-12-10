@@ -31,7 +31,7 @@ public class PruebaMensajeria {
          probarEnvioOrdinario();
          probarEnvioExpress();
          probarCentroMensajeria();
-        // probarFlotaReparto();
+         probarFlotaReparto();
         // probarImprimibles();
 
         probarExtensionesPropias();
@@ -169,7 +169,7 @@ public class PruebaMensajeria {
     // -------------------------------------------------------------------------
     // DESCOMENTA probarFlotaReparto() AL COMPLETAR LA PARTE 3.1 Y 3.2
     // -------------------------------------------------------------------------
-    /*
+    
     private static void probarFlotaReparto() {
         System.out.println("\n>>> 3. PROBANDO CLASE ABSTRACTA UNIDADREPARTO Y FLOTA:");
         CamionetaReparto cam = new CamionetaReparto("CAM-07", "Luis Mora");
@@ -198,7 +198,7 @@ public class PruebaMensajeria {
                 Math.abs(gastoTotal - 295.0) < 1e-9,
                 "Obtenido: " + gastoTotal);
     }
-    */
+    
 
     // -------------------------------------------------------------------------
     // DESCOMENTA probarImprimibles() AL COMPLETAR LA PARTE 4.1
