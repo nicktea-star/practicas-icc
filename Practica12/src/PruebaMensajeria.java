@@ -236,6 +236,15 @@ public class PruebaMensajeria {
     private static void probarExtensionesPropias() {
         System.out.println("\n>>> PRUEBAS PROPIAS (1.5 EnvioInternacional, 2.2 y 4.2 Asegurable):");
         System.out.println("  [Pendiente] Agrega aqui tus verificaciones usando verificar(...).");
+        EnvioInternacional envioInternacional01 = new EnvioInternacional("PKG-001", 40.0, 500, "CA");
+        EnvioInternacional envioInternacional02 = new EnvioInternacional("PKG-002", 25.0, 120, "BR");
+        EnvioInternacional envioInternacional03 = new EnvioInternacional("PKG-003", 11.1, 10, "Vietnam");
+        verificar("[1.5a] El constructor acepta códigos del TLCAN", envioInternacional01 != null,"");
+        verificar("[1.5a] El constructor acepta códigos ISO", envioInternacional02 != null,"");
+        verificar("[1.5a] El constructor corrige códigos que no sean de 2 letras", envioInternacional03.getDestino().equals("US"), "");
+        verificar("[1.5b] calcularCosto() funciona correctamente con envios a Estados Unidos o Canada", envioInternacional01.calcularCosto() == 1029.0,"");
+        verificar("[1.5b] calcularCosto() funciona correctamente con envios a fuera de Norteamerica", envioInternacional02.calcularCosto() == 546.0,"");
+        verificar("[1.5c] toString() tiene [Internacional] al principio",envioInternacional01.toString().startsWith("[Internacional]"),"");
     }
 
     /**

@@ -72,7 +72,7 @@ Un compañero propone evitar la llamada a `super` escribiendo `return getTarifaB
 
 ### Parte 1.5 (`EnvioInternacional` --- Consideraciones de diseño)
 Explica tus decisiones para modelar los paquetes internacionales: ¿utilizaste herencia (y respecto a qué clase) o no, y por qué?, ¿qué datos adicionales incluiste y qué reglas particulares definiste para considerar válido el estado de un objeto?
-> [Escribe aquí tu explicación]
+> Para mi implementación utilicé herencia respecto a la clase Envio. Utilicé solo dos nuevos atributos para esta clase hija: uno llamado destino que utiliza los [códigos alfanuméricos ISO de cada país](https://es.wikipedia.org/wiki/ISO_3166-1_alfa-2) y un atributo llamado `nafta`, que deduce, si el destino del Envio es Estados Unidos o Canada, si el destino es parte del acuerdo postal norteamericano, que permite que envios y cartas lleguen sin costo a estos países.
 
 ### Parte 2.2 (`CentroMensajeria` --- `probarCentroMensajeria`)
 Supón que en `asegurarExpressPendientes()` alguien convierte directamente cada elemento no nulo con `(EnvioExpress) envios[i]` sin verificar antes su tipo:
