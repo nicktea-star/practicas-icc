@@ -5,7 +5,7 @@
  * @author ICC 2027-1 - Facultad de Ciencias, UNAM
  * @version 2.0
  */
-public class CamionetaReparto extends UnidadReparto implements Imprimible {
+public class CamionetaReparto extends UnidadReparto implements Imprimible, Asegurable {
 
     /*
      *Esta clase sirve como referencia para la implementacion de Imprimible
@@ -76,4 +76,13 @@ public class CamionetaReparto extends UnidadReparto implements Imprimible {
         return "CamionetaReparto{clave=" + this.getClaveUnidad()
                 + ", conductor=" + this.getConductor() + "}";
     }
+
+	/**
+	 * Calcular el seguro de la camioneta por si le pasa algo
+	 * @return 120000
+	 */
+	@Override
+	public double calcularMontoCobertura () {
+		return 120000;
+	}
 }

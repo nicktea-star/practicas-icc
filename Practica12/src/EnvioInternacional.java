@@ -1,7 +1,7 @@
 /**
  * Clase que modela un envio hacia otro pais
  */
-public class EnvioInternacional extends Envio {
+public class EnvioInternacional extends Envio implements Asegurable {
 	/**
 	 * Codigo ISO del pais a donde va
 	 */
@@ -58,5 +58,14 @@ public class EnvioInternacional extends Envio {
 		String s = "";
 		s += "[Internacional] \n" + super.toString();
 		return s;
+	}
+
+	/**
+	 * Calcular el seguro del envio por si le pasa algo
+	 * @return 7000 si es dentro del TLCAN, 14000 de caso contrario
+	 */
+	@Override
+	public double calcularMontoCobertura () {
+		return (!this.isNafta()) ? 14000 : 7000 ;
 	}
 }

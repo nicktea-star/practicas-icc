@@ -240,12 +240,22 @@ public class PruebaMensajeria {
         EnvioInternacional envioInternacional01 = new EnvioInternacional("PKG-001", 40.0, 500, "CA");
         EnvioInternacional envioInternacional02 = new EnvioInternacional("PKG-002", 25.0, 120, "BR");
         EnvioInternacional envioInternacional03 = new EnvioInternacional("PKG-003", 11.1, 10, "Vietnam");
+
+        CamionetaReparto camioneta = new CamionetaReparto("clave","conductor");
+        EnvioExpress express = new EnvioExpress("codigo", 10.0, 20);
+
+        Envio[] enviosInternacionales = {envioInternacional01,envioInternacional02,envioInternacional03};
         verificar("[1.5a] El constructor acepta códigos del TLCAN", envioInternacional01 != null,"");
         verificar("[1.5a] El constructor acepta códigos ISO", envioInternacional02 != null,"");
         verificar("[1.5a] El constructor corrige códigos que no sean de 2 letras", envioInternacional03.getDestino().equals("US"), "");
         verificar("[1.5b] calcularCosto() funciona correctamente con envios a Estados Unidos o Canada", envioInternacional01.calcularCosto() == 1029.0,"");
         verificar("[1.5b] calcularCosto() funciona correctamente con envios a fuera de Norteamerica", envioInternacional02.calcularCosto() == 546.0,"");
         verificar("[1.5c] toString() tiene [Internacional] al principio",envioInternacional01.toString().startsWith("[Internacional]"),"");
+        CentroMensajeria centroInternacional = new CentroMensajeria("CDMX", enviosInternacionales);
+        verificar("[2.2] EnvioInternacional es compatible con CentroMensajeria",centroInternacional != null,"");
+        Asegurable[] arregloAsegurable = {camioneta, express, envioInternacional01};
+        verificar("[4.2a] Se puede hacer un arreglo de asegurables", arregloAsegurable != null,"");
+        verificar("[4.2b] Las camionetas tienen seguro de 120000", camioneta.calcularMontoCobertura() == 120000,"");
     }
 
     /**

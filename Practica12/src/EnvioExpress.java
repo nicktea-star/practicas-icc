@@ -5,7 +5,7 @@
  * @author Hugo Tonatiuh Carrillo Bonilla
  * @version 2.0
  */
-public class EnvioExpress extends Envio{
+public class EnvioExpress extends Envio implements Asegurable {
 
 	/**
 	 * Un valor booleano que indica si el paquete debe de ser tratado con especial cuidado
@@ -60,6 +60,13 @@ public class EnvioExpress extends Envio{
 		s += "¿Tiene seguro?: " + seguroFragil;
 		return s;
 	}
-    // Requerimiento 4.2:
-    // - Implementar Asegurable con calcularMontoCobertura() (5000.0 o 0.0).
+
+	/**
+	 * Calcular el seguro del envio express por si le pasa algo
+	 * @return 500 si no estaba asegurado, el seguro normal de lo contrario
+	 */
+	@Override
+	public double calcularMontoCobertura () {
+		return (this.isSeguroFragil()) ? 5000 : 0.0 ;
+	}
 }
