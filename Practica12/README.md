@@ -8,10 +8,10 @@
 
 > **Nota:** Esta práctica se puede trabajar en parejas o de manera individual. Si trabajas en pareja, registra también los datos de tu compañero(a) y recuerda que ambos deben subir su archivo `.zip` indicando el nombre de su compañero(a) en `@author` y en este archivo.
 
-- **Nombre completo:** [Escribe aquí tu nombre completo]
-- **Número de cuenta:** [Escribe aquí tu número de cuenta]
-- **Correo institucional:** [tu_correo@ciencias.unam.mx]
-- **Compañero(a) de equipo (si trabajaste en pareja):** [Nombre completo y número de cuenta, o "Trabajo individual"]
+- **Nombre completo:** Hugo Tonatiuh Carrillo Bonilla
+- **Número de cuenta:** 320026379
+- **Correo institucional:** nicktea@ciencias.unam.mx
+- **Compañero(a) de equipo (si trabajaste en pareja):** El espíritu que vive en la computadora, del que famosamente habló Alan Perlis.
 
 ---
 
@@ -21,18 +21,18 @@ Ejecuta los siguientes comandos desde la terminal ubicado en la raíz de esta ca
 
 ### 1. Compilación
 ```bash
-<Indicar comando>
+javac src/* -d bin/
 ```
 
 ### 2. Ejecución de pruebas (`PruebaMensajeria`)
 ```bash
-<Indicar comando>
+java -cp /bin PruebaMensajeria
 ```
 
 ### 3. Generación de documentación Javadoc
 *(Asegúrate de haber agregado comentarios Javadoc con `@param`, `@return` y `@author` antes de ejecutar el comando.)*
 ```bash
-<Indicar comando>
+javadoc -d doc -author -version src/*.java
 ```
 
 ---
@@ -42,7 +42,69 @@ Ejecuta los siguientes comandos desde la terminal ubicado en la raíz de esta ca
 Pega aquí la salida completa de `PruebaMensajeria` en terminal mostrando todas las verificaciones en `[OK]`:
 
 ```text
-[Pega aquí la salida de tu terminal]
+================================================================================
+  ICC 2027-1 | VERIFICACION DE PRUEBAS: MENSAJERIA Y FLOTA (PRACTICA 12)
+================================================================================
+
+>>> 1.A PROBANDO CLASE BASE ENVIO:
+[OK]    [1.1a] Normalizacion de pesoKg (1.0) y tarifaBase (0.0)
+[OK]    [1.2a] Costo base tras normalizar == 12.0
+[OK]    [1.2b] Costo base normal (2.5 kg, $30.0) == 60.0
+[OK]    [1.1b] Estado inicial pendiente (entregado == false)
+[OK]    [1.1c] Primera llamada a marcarEntregado() devuelve true
+[OK]    [1.1d] Segunda llamada consecutiva a marcarEntregado() devuelve false
+[OK]    [1.1e] toString() incluye el codigo ENV-01
+
+>>> 1.B PROBANDO SUBCLASE ENVIOORDINARIO:
+[OK]    [1.3a] Entrega en sucursal aplica 15% de descuento (85.0)
+[OK]    [1.3b] diasEstimados <= 0 se ajusta a 1
+[OK]    [1.3c] Entrega a domicilio conserva costo completo (100.0)
+[OK]    [1.3d] toString() antepone [Ordinario]
+
+>>> 1.C PROBANDO SUBCLASE ENVIOEXPRESS:
+[OK]    [1.4a] Express sin seguro (5 kg, tarifa 40) == 150.0
+[OK]    [1.4b] Paquete de 5 kg permite activar seguro (180.0)
+[OK]    [1.4c] Seguro puede desactivarse regresando a 150.0
+[OK]    [1.4d] Paquete > 25 kg rechaza seguro (false) y conserva costo 450.0
+[OK]    [1.4e] toString() antepone [Express]
+
+>>> 2. PROBANDO CENTROMENSAJERIA (POLIMORFISMO POR HERENCIA):
+[OK]    [2.1] Total inicial del corte (ignorando null) == 685.0
+[OK]    [2.2a] asegurarExpressPendientes() solo logra asegurar 1 envio (x1)
+[OK]    [2.2b] Nuevo total del corte tras asegurar x1 == 715.0
+[OK]    [2.2c] EnvioExpress ya entregado no se asegura automaticamente (0)
+
+>>> 3. PROBANDO CLASE ABSTRACTA UNIDADREPARTO Y FLOTA:
+[OK]    [3.1a] CamionetaReparto 20.0 km == 200.0 y km <= 0 == 0.0
+[OK]    [3.1b] MotoReparto valida cilindrada minima (>= 50 -> 125)
+[OK]    [3.1c] MotoReparto 10.0 km == 35.0 y 20.0 km (con bono) == 95.0
+[OK]    [3.2] Gasto total de flota en 20.0 km (ignorando null) == 295.0
+
+>>> 4.1 PROBANDO INTERFAZ IMPRIMIBLE EN CENTROMENSAJERIA:
+Nombre de la sucursal: Sucursal Norte
+
+[FICHA UNIDAD] Envio ORD-01 | Peso en Kg: 5.0 | Tarifa base: 40.0 | Entregado : false
+[FICHA UNIDAD] Envio EXP-01 | Peso en Kg: 5.0 | Tarifa base: 40.0 | Entregado : false
+[FICHA UNIDAD] Camioneta CAM-07 | Conductor: Luis Mora
+[FICHA UNIDAD] Moto MOT-03 | Conductor: Ana Ruiz
+[OK]    [4.1a] imprimirFichas() imprime y cuenta los 4 elementos no nulos
+[OK]    [4.1b] Fichas generadas por Envio y MotoReparto son validas
+
+>>> PRUEBAS PROPIAS (1.5 EnvioInternacional, 2.2 y 4.2 Asegurable):
+  [Pendiente] Agrega aqui tus verificaciones usando verificar(...).
+[OK]    [1.5a] El constructor acepta códigos del TLCAN
+[OK]    [1.5a] El constructor acepta códigos ISO
+[OK]    [1.5a] El constructor corrige códigos que no sean de 2 letras
+[OK]    [1.5b] calcularCosto() funciona correctamente con envios a Estados Unidos o Canada
+[OK]    [1.5b] calcularCosto() funciona correctamente con envios a fuera de Norteamerica
+[OK]    [1.5c] toString() tiene [Internacional] al principio
+[OK]    [2.2] EnvioInternacional es compatible con CentroMensajeria
+[OK]    [4.2a] Se puede hacer un arreglo de asegurables
+[OK]    [4.2b] Las camionetas tienen seguro de 120000
+
+================================================================================
+  RESUMEN FINAL: 35 de 35 pruebas exitosas.
+================================================================================
 ```
 
 ---
@@ -114,4 +176,9 @@ Supón que en `asegurarExpressPendientes()` alguien convierte directamente cada 
 ## Comentarios adicionales
 
 Agrega aquí cualquier observación sobre el desarrollo de la práctica (decisiones de diseño en `EnvioInternacional` o `Asegurable`, dificultades encontradas, etc.).
-> [Escribe aquí tus comentarios]
+> Creo que, al ser esta la última práctica que realizaremos en el semestre, sería lo mínimo desarrollar aunque sea un pequeño ensayo sobre mi experiencia no solo con esta práctica, sino con todas en general.
+> Primero, sobre esta práctica: me resultó extremadamente tediosa de realizar, hay que realizar muy pocas decisiones de diseño e implementación, lo cual podría dar una amplia oportunidad a que la estudiante descubriera por su propia cuenta cómo tiene que realizar el requerimiento que se le exige dentro de los confines de un proyecto ya desarrollado. Pero esto no pasa, por el contrario, tenemos una colección muy grande de instrucciones mínimas o fácilmente ajustables. Entiendo perfectamente que este enfoque sería muy aprovechable por aprendiendos que se encuentren rezagados en el curso o que arrastren un déficit de entendimiento conceptual, es --al mismo tiempo-- un enfoque gerencial, que he encontrado en el área de sistemas. Hace sentido entonces que se siga una receta así para la práctica final, que asume de la alumna un entendimiento íntimo de las abstracciones que está haciendo. Es fácil perderse en qué debe checar tu método `verificar` en primer lugar; y porque tienes métodos que se sobreescriben y devuelven tipos distintos de datos, en subclases distintas,  con múltiples interfaces al mismo tiempo, sería perfectamente normal que alguien se sienta abrumado. Por eso esta práctica es en realidad una rutina de tareas triviales. Porque se prioriza que la programadora novata no se pierda y que pueda retomar el entendimiento conceptual y sagacidad técnica que pudo haber perdido hace un par de sesiones.
+> En este sentido, la práctica es genial, pues en ningún momento tuve ninguna confusión sobre lo que estaba haciendo mi código, ni me revolví en cómo un proceso engendra al siguiente. Cada sección y subsección es fácil, entretenida y construye a la siguiente. Pero es por esto mismo que, al final, solo terminé cansado y con una desahuciante noción de que no había aprendido nada de sustancia. Harold Abelson lo expresó magníficamente cuando dijo que un programa es un *patrón* de reglas que dirigen a un proceso computacional, un proceso computacional --por su parte-- manipula datos. Una programadora es por lo tanto deficiente o plenamente inútil cuando no puede conjurar, o no entiende la forma en la que conjura, los procesos que manipulan sus datos. Y creo que es esto lo que pasa con esta práctica, en afán de minimizar los objetos y procedimientos que tenemos que mantener como carga mental mientras resolvemos un problema, se evapora también la posibilidad de observar cómo nuestras abstracciones ganan sofisticación y generalidad. El resultado es un programa que, en totalidad, se siente disjunto.
+>
+> Después, sobre las prácticas en general y la dinámica de prácticas de laboratorio: si parezco intransigente hacia el estado de esta práctica es porque, con muy pocas excepciones, disfruté muchísimo la dinámica del laboratorio. Inmediatamente por el contenido y posteriormente por las maravillosas personas que manejaron esta experiencia por casi cuatro meses.
+> Es impresionante lo que el profesor en particular logró con su interpretación del temario. En el papel, el currículo oficial exige que alumnos de diferentes contextos --incluyendo aquellos que nunca han programado-- sean forzados a entender la programación orientada a objetos como una solución a la algarabía de la programación procedimental... y todo esto mientras también justifican ideas que deberían de ser generales a **cualquier** práctica programacional, en el paradigma y nivel que sea. Sin embargo, con el final de los contenidos firmemente en el horizonte, puedo decir que me siento satisfecha habiendo entendido los cuatro pilares de la programación orientada a objetos, la forma en la que interactúan y sobre todo la forma en la que crean programas generales y poderosos. Las prácticas llevan entonces la sagacidad técnica para ejecutar esas ideas a un nuevo plano, con cada programa nuevo que hacíamos sintiéndose como una solución perfectamente justificada a los problemas y deficiencias de lo hecho anteriormente. Sutilmente, también aprendimos sobre la importancia de la modularidad, independencia y reusabilidad. Nuestros métodos también estaban particularmente incentivados a no tener efectos secundarios y a tomar una sola cosa devolviendo solo una cosa. Ciertas de estas lecciones que fueron introducidas de manera subrepticia, no a través de la teoría sino a través de la elaboración de las prácticas, también me ayudaron a construir mejores proyectos en otros contextos. Finalmente, un epitafio a las prácticas de laboratorio no estaría completo sin aplaudir la labor jovial del ayudante, con su displicente entusiasmo y su cándida transparencia. Aminoró sustancialmente mis dudas al entrar en esta carrera y sé que realizó una tarea emocional inmensa para muchas personas en el grupo. Espero que no esté muy ocupado para que pueda leer esto.
